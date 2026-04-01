@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-ink: #111827;
+    --color-slate: #475569;
+    --color-panel: rgba(255, 255, 255, 0.88);
+    --color-line: rgba(15, 23, 42, 0.12);
+    --color-warm: #f97316;
+    --color-cool: #0f766e;
+    --color-danger: #dc2626;
+    --color-muted: #f8fafc;
+}
+
+@layer base {
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at top left, rgba(249, 115, 22, 0.14), transparent 30%),
+            radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 28%),
+            linear-gradient(180deg, #fffdf9 0%, #f8fafc 100%);
+        color: var(--color-ink);
+    }
+}
+
+@layer components {
+    .panel {
+        border: 1px solid var(--color-line);
+        background: var(--color-panel);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border-radius: 9999px;
+        border: 1px solid var(--color-line);
+        padding: 0.35rem 0.7rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .status-open {
+        color: var(--color-danger);
+        background: rgba(220, 38, 38, 0.08);
+    }
+
+    .status-resolved {
+        color: var(--color-cool);
+        background: rgba(15, 118, 110, 0.08);
+    }
+
+    .code-block {
+        border-radius: 1rem;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 1rem;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        overflow-x: auto;
+    }
+
+    .spark-bar {
+        flex: 1;
+        min-width: 4px;
+        border-radius: 999px 999px 0 0;
+        background: linear-gradient(180deg, rgba(249, 115, 22, 0.95), rgba(15, 118, 110, 0.85));
+    }
+}
